@@ -71,7 +71,7 @@ const fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
     const src = fs.readFileSync(path.join(root, (t || 'index') + '.html'), 'utf8');
     ok(/<main id="home" class="wm">/.test(src) && /subject to (the )?UAE laws/.test(src), n + ': watermark layer + UAE laws line');
     await pg.close(); }
-  const TOOLS = ['track', 'renew', 'book', 'check', 'e-invoicing', 'company-setup-ajman', 'company-setup-sharjah', 'company-setup-dubai', 'zh'];
+  const TOOLS = ['track', 'eservices', 'renew', 'book', 'check', 'e-invoicing', 'company-setup-ajman', 'company-setup-sharjah', 'company-setup-dubai', 'zh'];
   for (const t of TOOLS) { const pg = await b.newPage({ viewport: { width: 390, height: 844 } }); const errs = []; pg.on('pageerror', e => errs.push(e.message));
     await pg.goto(base + '/' + t); await pg.waitForTimeout(250);
     const over = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok(over <= 1, t + ': no sideways scroll on phone (' + over + 'px)');
@@ -90,6 +90,10 @@ const fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
     await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=phone]', '0501234567'); await pg.fill('input[name=lic]', '2027-03-01');
     const dl = pg.waitForEvent('download', { timeout: 4000 }).catch(() => null); await pg.click('#rBtn'); const d = await dl;
     ok(!!d && /\.ics$/.test(d.suggestedFilename()) && await pg.isVisible('#rOk'), 'renew: valid form gives a calendar file and success box'); await pg.close(); }
+  { const pg = await b.newPage(); await pg.goto(base + '/eservices'); await pg.click('#esBtn'); ok(await pg.isVisible('#esErr'), 'eservices: empty form shows an error');
+    await pg.click('.es-svc[data-s=eid]'); ok(await pg.evaluate(() => document.getElementById('esSel').value === 'Emirates ID'), 'eservices: tapping a service card selects it');
+    await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=phone]', '0501234567'); await pg.click('#esBtn'); await pg.waitForSelector('#esOk:not([hidden])');
+    ok(/wa\.me\/971563469000/.test(await pg.getAttribute('#esWa', 'href')), 'eservices: send-documents WhatsApp link after request'); await pg.close(); }
   { const pg = await b.newPage(); await pg.goto(base + '/book'); ok(await pg.evaluate(() => document.querySelectorAll('#bkDay option').length === 12 && ![...document.querySelectorAll('#bkDay option')].some(o => new Date(o.value).getDay() === 0)), 'book: 12 days offered, no Sundays');
     await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=phone]', '0501234567'); await pg.click('#bBtn'); await pg.waitForSelector('#bOk:not([hidden])');
     ok(/wa\.me\/971563469000/.test(await pg.getAttribute('#bWa', 'href')), 'book: confirm-on-WhatsApp link after request'); await pg.close(); }
