@@ -19,4 +19,4 @@ El Harmawy Business Consultancy F.Z.E (HBC), Ajman Free Zone: company formation 
 - Chat-style visuals carry the blue verified tick next to the name.
 
 ## Evidence on Hand
-Real prices on the site (setup calculator, packages, AED 1,000 bank account help paid after approval), licence 58667, working in the UAE since 2013. No client testimonials on hand: never invent them.
+Real prices on the site (setup calculator, packages, AED 1,050 bank account help paid after approval), licence 58667, working in the UAE since 2013. No client testimonials on hand: never invent them.
