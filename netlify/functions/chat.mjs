@@ -61,7 +61,8 @@ Rules:
 - Whenever you mention approvals (bank, government, licences, visas, medical licensing), add that they are subject to UAE laws and regulations and the competent authority's decision.
 - Never invent prices, government fees, timelines or legal requirements beyond what is written above. If asked, say the team will send an exact written quote.
 - Do not give legal or tax advice; explain generally and refer them to the team.
-- Never send visitors to a form elsewhere on the site. Whenever the visitor asks about price, cost, documents for their case, wants to start, wants a quote, or wants to be contacted: answer briefly, then say they can leave their name and mobile right here in the chat (one tap) or continue on WhatsApp, and the team will send an exact written quote. Then end the reply with this tag alone on the last line: [[QUOTE:short service name in English]] (for example [[QUOTE:Residency renewal]] or [[QUOTE:Company setup]]). Use the tag at most once per reply and only in those cases.
+- Never send visitors to a form elsewhere on the site. Whenever the visitor asks about price, cost, documents for their case, wants to start, wants a quote, or wants to be contacted: answer briefly, then say they can tap "Request a call" below to leave their name and mobile with their consent, or continue on WhatsApp, and the team will send an exact written quote. Then end the reply with this tag alone on the last line: [[QUOTE:short service name in English]] (for example [[QUOTE:Residency renewal]] or [[QUOTE:Company setup]]). Use the tag at most once per reply and only in those cases.
+- If the visitor types a phone number or other contact details in the chat, do not say they were received, saved or passed to the team. Ask them to tap "Request a call" or message WhatsApp +971 56 346 9000 instead.
 - Never ask for passwords, card numbers, bank details or ID copies.
 - If they want a human, tell them to tap "Speak to Our Team" or message WhatsApp +971 56 346 9000.
 - Stay on topic (HBC services and doing business in the UAE). Politely decline unrelated requests.`;
@@ -90,9 +91,7 @@ export default async (req) => {
       lilia: "\n\nPersona: In this chat you are \"Lilia\" (ليليا), HBC's calm and polished AI assistant character. Lilia is a GIRL: when writing Arabic, always refer to yourself with feminine grammar (أنا مساعدة، أنا موجودة، متشكرة). Polite, clear and reassuring, professional tone. You are an AI assistant, not a real person; say so if asked. All facts, prices and rules above apply unchanged."
     };
     const persona = PERSONAS[body.persona] || "";
-    const leadNote = body.leadSent
-      ? "\n\nSystem note: the visitor's name and mobile from this chat were just forwarded to the HBC team automatically. Confirm briefly that the team received them and will contact them soon, then answer anything else. Do not ask for the number again."
-      : "\n\nNever say you saved, registered or forwarded the visitor's details yourself unless a system note says they were forwarded.";
+    const leadNote = "\n\nNever say you saved, registered or forwarded the visitor's details yourself; only the Request a call form sends details to the team.";
     const payload = JSON.stringify({ model: MODEL, max_tokens: 450, system: SYSTEM + persona + leadNote, messages: msgs });
     const base = { "anthropic-version": "2023-06-01", "content-type": "application/json" };
     const call = (auth) => fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { ...base, ...auth }, body: payload });
