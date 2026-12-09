@@ -1,5 +1,5 @@
 // HBC app service worker: makes the site installable and opens offline with the last saved copy.
-const CACHE = "hbc-v40";
+const CACHE = "hbc-v41";
 const CORE = ["/", "/site.css", "/logo.png", "/favicon.png", "/founder.jpg", "/icons/icon-192.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", e => {
@@ -13,7 +13,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET" || url.origin !== location.origin) return;           // forms, chat POSTs, fonts, WhatsApp: straight to network
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/videos/") || url.pathname.endsWith(".mp3")) return; // never cache chat or videos
   if (req.mode === "navigate") {                                                // pages: fresh first, saved copy when offline
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put("/", c)); return r; })
+    e.respondWith(fetch(req).then(r => { const c = r.clone(); if (r.ok) caches.open(CACHE).then(x => x.put(req, c)); return r; })
       .catch(() => caches.match(req).then(m => m || caches.match("/"))));
     return;
   }
