@@ -25,11 +25,40 @@
     var d = new URLSearchParams();
     d.append('form-name', 'leads');
     d.append('language', HBC.lang());
+    d.append('consent', HBC._consent ? 'yes' : 'no');
     Object.keys(fields).forEach(function (k) { if (fields[k] != null) d.append(k, String(fields[k]).slice(0, 1500)); });
     if (!HBC.live) return Promise.resolve();
     return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: d.toString() })
       .then(function (r) { if (!r.ok) throw new Error('send'); });
   };
+
+  /* Consent: every form that sends a name and mobile needs an unticked box the visitor ticks. */
+  HBC.consentHTML = function () {
+    return '<label class="t-consent"><input type="checkbox" name="hbc_ok" value="yes"><span>' + HBC.t(
+      'I agree that El Harmawy Business Consultancy may contact me and keep my details for this request, as described in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.',
+      'أوافق إن الهرماوي لاستشارات الأعمال تتواصل معايا وتحتفظ ببياناتي لهذا الطلب، حسب <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.') + '</span></label>';
+  };
+  function addConsent() {
+    ['esForm', 'bkForm', 'gForm', 'renForm'].forEach(function (id) {
+      var f = document.getElementById(id); if (!f || f.querySelector('[name=hbc_ok]')) return;
+      var b = f.querySelector('.tbtns'); var w = document.createElement('div'); w.innerHTML = HBC.consentHTML();
+      f.insertBefore(w.firstChild, b || null);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addConsent); else addConsent();
+  document.addEventListener('submit', function (e) {
+    var box = e.target && e.target.querySelector && e.target.querySelector('[name=hbc_ok]');
+    if (!box) return;
+    if (!box.checked) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var m = e.target.querySelector('.t-consent-err');
+      if (!m) { m = document.createElement('p'); m.className = 'err t-consent-err'; box.closest('label').after(m); }
+      m.textContent = HBC.t('Please tick the box to agree to be contacted.', 'من فضلك علّم على مربع الموافقة الأول.'); m.hidden = false; box.focus();
+      return;
+    }
+    var m2 = e.target.querySelector('.t-consent-err'); if (m2) m2.hidden = true;
+    HBC._consent = true;
+  }, true);
 
   HBC.wa = function (text) { return 'https://wa.me/971563469000?text=' + encodeURIComponent(text); };
 
