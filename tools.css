@@ -79,3 +79,4 @@ button.btn { border: 0; cursor: pointer; }
 .tool .g-cta h2 { color: #fff; }
 
 .gov-list{display:grid;gap:10px;margin:14px 0}.gov-list details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px}.gov-list summary{cursor:pointer;font-weight:700;color:var(--navy)}.gov-list summary small{color:var(--muted);font-weight:500}.gov-list ul{margin:10px 0 2px;padding-inline-start:20px;display:grid;gap:6px}
+.gov-fees{list-style:none;padding-inline-start:0!important}.gov-fees li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:6px 0}.gov-fees .gp{white-space:nowrap;color:var(--navy)}.gnote{font-size:13px;color:var(--muted);margin:10px 0 0}
