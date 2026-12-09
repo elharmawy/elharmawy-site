@@ -226,30 +226,23 @@
   function leadCard(svc){ if(leadDone||log.querySelector('.ai-lead')) return; var A=ar(), c=document.createElement('div'); c.className='ai-lead';
     var last=hist.filter(function(m){return m.role==='user';}).slice(-1)[0], q=last?last.content.slice(0,200):'';
     var wa='https://wa.me/971563469000?text='+encodeURIComponent((A?'السلام عليكم، جاي من مساعد الموقع. محتاج: ':'Hello, I came from the website assistant. I need: ')+svc+(q?' — '+q:''));
-    c.innerHTML='<p>'+(A?'سيب اسمك ورقمك هنا، وفريقنا هيتواصل معاك بعرض سعر مكتوب:':'Leave your name and mobile here and our team will send you a written quote:')+'</p>'
+    c.innerHTML='<p>'+(A?'عايز فريقنا يتصل بيك؟ سيب اسمك ورقمك ووافق على التواصل:':'Want our team to call you? Leave your name and mobile and tick the box:')+'</p>'
      +'<form novalidate><input name="n" maxlength="80" autocomplete="name" placeholder="'+(A?'الاسم':'Your name')+'"><input name="p" maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="'+(A?'رقم الموبايل / واتساب':'Mobile / WhatsApp')+'"><input name="e" type="email" maxlength="100" autocomplete="email" dir="ltr" placeholder="'+(A?'الإيميل (اختياري)':'Email (optional)')+'">'
-     +'<div class="ai-lead-btns"><button type="submit" class="btn btn-gold">'+(A?'ابعت طلبي':'Send my request')+'</button><a class="ai-wa" target="_blank" rel="noopener" href="'+wa+'">'+(A?'كمّل على واتساب':'Continue on WhatsApp')+'</a></div></form>';
+     +'<label class="ai-ok"><input type="checkbox" name="ok" value="yes"><span>'+(A?'أوافق إن الهرماوي لاستشارات الأعمال تتصل بيا وتحتفظ باسمي ورقمي لهذا الطلب، حسب <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.':'I agree that El Harmawy Business Consultancy may contact me and keep my name and number for this request, as described in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.')+'</span></label>'
+     +'<div class="ai-lead-btns"><button type="submit" class="btn btn-gold">'+(A?'اطلب اتصال':'Request a call')+'</button><a class="ai-wa" target="_blank" rel="noopener" href="'+wa+'">'+(A?'كمّل على واتساب':'Continue on WhatsApp')+'</a></div></form>';
     c.querySelector('.ai-wa').addEventListener('click',function(){ if(window.hbcTrack) hbcTrack('whatsapp_click',{location:'assistant'}); });
     c.querySelector('form').addEventListener('submit',function(e){ e.preventDefault(); var f=e.target, n=f.n.value.trim(), ph=f.p.value.trim(), em=f.e.value.trim(), note=c.querySelector('p');
       if(n.length<2){ note.textContent=A?'اكتب اسمك من فضلك.':'Please enter your name.'; f.n.focus(); return; }
       if(!/^[+\d][\d\s()-]{6,}$/.test(ph)){ note.textContent=A?'اكتب رقم موبايل صحيح.':'Please enter a valid mobile number.'; f.p.focus(); return; }
+      if(!f.ok.checked){ note.textContent=A?'من فضلك وافق على التواصل الأول.':'Please tick the box to agree to be contacted.'; f.ok.focus(); return; }
       var b=f.querySelector('button'); b.disabled=true;
-      var tr=hist.slice(-8).map(function(m){return (m.role==='user'?'Client: ':'Assistant: ')+m.content;}).join('\n').slice(0,1400);
-      var d=new URLSearchParams({'form-name':'leads',name:n,phone:ph,email:em,service:svc,source:'website assistant',language:(site&&site.getAttribute('lang'))||'en',call_time:'Any time',consent:'yes',message:tr});
+      var d=new URLSearchParams({'form-name':'leads',name:n,phone:ph,email:em,service:svc,source:'website assistant (call request)',language:(site&&site.getAttribute('lang'))||'en',call_time:'Any time',consent:'yes',message:''});
       fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()}).then(function(r){ if(!r.ok) throw 0;
         leadDone=true; c.innerHTML='<p class="ok">'+(A?'تمام يا '+esc(n)+'، استلمنا طلبك ✅ فريقنا هيكلمك قريب على '+esc(ph)+'.':'Thanks '+esc(n)+', we received your request ✅ Our team will contact you soon on '+esc(ph)+'.')+'</p>';
         if(window.hbcTrack) hbcTrack('generate_lead',{service:svc,location:'assistant'}); })
       .catch(function(){ b.disabled=false; note.textContent=A?'حصلت مشكلة في الإرسال، جرّب تاني أو كلمنا واتساب.':'Sending failed. Please try again or use WhatsApp.'; }); });
     log.appendChild(c); log.scrollTop=log.scrollHeight; }
   var lastSvc='Assistant chat';
-  function autoLead(t){ if(leadDone) return false; var m=t.match(/(\+?\d[\d\s()-]{7,}\d)/); if(!m) return false; var ph=m[1].replace(/[^\d+]/g,''); if(ph.replace(/\D/g,'').length<9) return false;
-    var nm=t.replace(m[1],' ').replace(/(اسمي|انا|أنا|my name is|name|رقمي|رقم|موبايل|mobile|phone|واتساب|whatsapp|[:،,.-])/gi,' ').replace(/\s+/g,' ').trim().slice(0,80);
-    if(nm.length<2){ var prev=hist.filter(function(x){return x.role==='user';}).slice(-2,-1)[0]; nm=prev&&prev.content.length<40?prev.content:'Chat visitor'; }
-    leadDone=true; var c=log.querySelector('.ai-lead'); if(c) c.remove();
-    var tr=hist.slice(-8).map(function(x){return (x.role==='user'?'Client: ':'Assistant ('+(who||'')+'): ')+x.content;}).join('\n').slice(0,1400);
-    var d=new URLSearchParams({'form-name':'leads',name:nm,phone:ph,email:'',service:lastSvc,source:'website assistant (typed in chat)',language:(site&&site.getAttribute('lang'))||'en',call_time:'Any time',consent:'yes',message:tr});
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()}).then(function(r){ if(!r.ok) throw 0; if(window.hbcTrack) hbcTrack('generate_lead',{service:lastSvc,location:'assistant_typed'}); }).catch(function(){ leadDone=false; });
-    return true; }
   function save(){ try{ sessionStorage.setItem('hbcChat', JSON.stringify(hist.slice(-12))); }catch(e){} }
   fetch('/api/chat').then(function(r){ return r.ok?r.json():{}; }).then(function(j){ if(j&&j.ok){ fab.hidden=false; if(location.hash==='#ask') open(true); } }).catch(function(){});
   var P={zatouna:{en:'Zatouna',ar:'زتونة',img:'img/ai/zatouna.jpg',hi_en:"Hi, I'm Zatouna! 😄 Ask me anything about starting or running your company in the UAE.",hi_ar:'أهلاً، أنا زتونة! 😄 اسألني أي حاجة عن تأسيس شركتك أو إدارتها في الإمارات.'},lilia:{en:'Lilia',ar:'ليليا',img:'img/ai/lilia.jpg',hi_en:"Hello, I'm Lilia. 🌸 How can I help you with your company today?",hi_ar:'أهلاً بيك، أنا ليليا 🌸 أقدر أساعدك إزاي في شركتك النهارده؟'}};
@@ -267,9 +260,8 @@
   document.getElementById('aiX').addEventListener('click',function(){ open(false); });
   form.addEventListener('submit',function(e){ e.preventDefault(); var t=inp.value.trim(); if(!t) return; inp.value='';
     add('me',t); hist.push({role:'user',content:t}); save();
-    var sent=autoLead(t);
     var w=add('bot', ar()?'…بيكتب':'Typing…'); w.classList.add('wait');
-    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,persona:who,leadSent:sent})})
+    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,persona:who,leadSent:false})})
       .then(function(r){ return r.json(); })
       .then(function(j){ w.classList.remove('wait'); if(j.reply){ var m=j.reply.match(/\[\[QUOTE:([^\]]*)\]\]/), clean=j.reply.replace(/\s*\[\[QUOTE:[^\]]*\]\]\s*/g,'').trim(); w.textContent=clean; hist.push({role:'assistant',content:clean}); save(); if(m&&m[1].trim()) lastSvc=m[1].trim(); if(m||/WhatsApp|واتساب|عرض سعر|written quote/i.test(clean)) leadCard((m&&m[1].trim())||'General enquiry'); } else throw 0; })
       .catch(function(){ w.classList.remove('wait'); w.textContent= ar()?'حصلت مشكلة. كلمنا على واتساب ‎+971 56 346 9000':'Something went wrong. Please WhatsApp us on +971 56 346 9000.'; hist.pop(); save(); });

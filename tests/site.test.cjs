@@ -6,6 +6,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const srv = http.createServer((q, r) => {
   if (q.url.startsWith('/api/track')) { const c = new URL(q.url, 'http://x').searchParams.get('code') || ''; r.writeHead(200, { 'content-type': 'application/json' });
     return r.end(JSON.stringify(/HBC1234TEST/i.test(c.replace(/[^a-z0-9]/gi, '')) ? { ok: true, found: true, service: 'Company setup', step: 3, stepName: 'Submitted', status: 'In progress', updated: '2026-11-12', note: '' } : { ok: true, found: false })); }
+  if (q.url.startsWith('/api/chat')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end(JSON.stringify(q.method === 'GET' ? { ok: true } : { reply: 'Our team will send a written quote.\n[[QUOTE:Company setup]]' })); }
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
   let f = path.join(root, p); if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
   if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
@@ -104,6 +105,16 @@ const fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
   { const pg = await b.newPage(); await pg.goto(base + '/e-invoicing'); ok(await pg.evaluate(() => document.getElementById('clist').classList.contains('blur')), 'e-invoicing: checklist locked at first');
     await pg.fill('#gForm input[name=name]', 'Test'); await pg.fill('#gForm input[name=phone]', '0501234567'); await pg.click('#gForm button'); await pg.waitForTimeout(200);
     ok(await pg.evaluate(() => !document.getElementById('clist').classList.contains('blur')), 'e-invoicing: checklist opens after details'); await pg.close(); }
+  { const pg = await b.newPage(); const posts = []; pg.on('request', q => { if (q.method() === 'POST' && /form-name=leads/.test(q.postData() || '')) posts.push(q.postData()); });
+    await pg.goto(base + '/'); await pg.waitForSelector('#aiFab:not([hidden])', { state: 'attached' }); await pg.evaluate(() => document.getElementById('aiFab').click());
+    await pg.evaluate(() => document.querySelector('.ai-pick-row button').click()); await pg.evaluate(() => { document.getElementById('aiIn').value = 'My number is 0501234567'; document.getElementById('aiForm').requestSubmit(); });
+    await pg.waitForSelector('.ai-lead form'); await pg.waitForTimeout(300);
+    ok(posts.length === 0, 'chat: a phone number typed in chat is not saved as a lead');
+    await pg.fill('.ai-lead input[name=n]', 'Test'); await pg.fill('.ai-lead input[name=p]', '0501234567'); await pg.evaluate(() => document.querySelector('.ai-lead button[type=submit]').click()); await pg.waitForTimeout(300);
+    ok(posts.length === 0, 'chat: call request needs the consent box');
+    await pg.evaluate(() => { document.querySelector('.ai-lead input[name=ok]').checked = true; document.querySelector('.ai-lead button[type=submit]').click(); }); await pg.waitForTimeout(500);
+    const sent = new URLSearchParams(posts[0] || '');
+    ok(posts.length === 1 && sent.get('consent') === 'yes' && sent.get('message') === '' && /call request/.test(sent.get('source')), 'chat: call request sends consent, no chat transcript'); await pg.close(); }
   await b.close(); srv.close();
   console.log(fails.length ? `\n${fails.length} failing` : '\nall passing'); process.exit(fails.length ? 1 : 0);
 })();

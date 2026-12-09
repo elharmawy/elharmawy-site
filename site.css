@@ -584,6 +584,7 @@ footer.legal .pay { display: flex; flex-wrap: wrap; gap: 10px; align-items: cent
 .ai-lead{align-self:stretch;background:#FBF3E4;border:1px solid rgba(211,164,95,.6);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--navy)}
 .ai-lead p{margin:0 0 8px}.ai-lead p.ok{margin:0;font-weight:600;color:#1E7A46}
 .ai-lead form{display:grid;gap:6px}.ai-lead input{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%;box-sizing:border-box}
+.ai-ok{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45}.ai-ok input{width:18px!important;height:18px;margin-top:2px;flex:none}.ai-ok a{color:inherit}
 .ai-lead-btns{display:flex;gap:6px;flex-wrap:wrap}.ai-lead-btns .btn{flex:1;min-width:120px;padding:9px 12px;font-size:14px}
 .ai-lead .ai-wa{flex:1;min-width:120px;text-align:center;background:#1E8E5A;color:#fff;border-radius:999px;padding:9px 12px;font-weight:600;text-decoration:none;font-size:14px}
 
