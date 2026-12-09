@@ -77,3 +77,5 @@ button.btn { border: 0; cursor: pointer; }
 .mini-foot a { color: var(--navy); }
 .tool .g-cta p { color: var(--on-navy-muted); }
 .tool .g-cta h2 { color: #fff; }
+
+.tform label.t-consent,.t-consent{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;margin:6px 0 10px;font-weight:400}.tform .t-consent input,.t-consent input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}.t-consent a{color:inherit;text-decoration:underline}

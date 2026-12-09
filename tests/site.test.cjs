@@ -86,24 +86,26 @@ const fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
     ok(await pg.evaluate(() => document.querySelectorAll('#tOut .tl li.done').length === 2 && !!document.querySelector('#tOut .tl li.now')), 'track: known code shows step 3 of 5');
     await pg.fill('#tCode', 'HBC-0000-NONE'); await pg.click('#tBtn'); await pg.waitForTimeout(300);
     ok(await pg.evaluate(() => !document.querySelector('#tOut .tl')), 'track: unknown code shows not found'); await pg.close(); }
-  { const pg = await b.newPage(); await pg.goto(base + '/renew'); await pg.click('#rBtn'); ok(await pg.isVisible('#rErr'), 'renew: empty form shows an error');
+  { const pg = await b.newPage(); await pg.goto(base + '/renew'); await pg.check('[name=hbc_ok]'); await pg.click('#rBtn'); ok(await pg.isVisible('#rErr'), 'renew: empty form shows an error');
     await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=phone]', '0501234567'); await pg.fill('input[name=lic]', '2027-03-01');
     const dl = pg.waitForEvent('download', { timeout: 4000 }).catch(() => null); await pg.click('#rBtn'); const d = await dl;
     ok(!!d && /\.ics$/.test(d.suggestedFilename()) && await pg.isVisible('#rOk'), 'renew: valid form gives a calendar file and success box'); await pg.close(); }
-  { const pg = await b.newPage(); await pg.goto(base + '/eservices'); await pg.click('#esBtn'); ok(await pg.isVisible('#esErr'), 'eservices: empty form shows an error');
+  { const pg = await b.newPage(); await pg.goto(base + '/eservices'); await pg.check('[name=hbc_ok]'); await pg.click('#esBtn'); ok(await pg.isVisible('#esErr'), 'eservices: empty form shows an error');
     await pg.click('.es-svc[data-s=eid]'); ok(await pg.evaluate(() => document.getElementById('esSel').value === 'Emirates ID'), 'eservices: tapping a service card selects it');
     await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=phone]', '0501234567'); await pg.click('#esBtn'); await pg.waitForSelector('#esOk:not([hidden])');
     ok(/wa\.me\/971563469000/.test(await pg.getAttribute('#esWa', 'href')), 'eservices: send-documents WhatsApp link after request'); await pg.close(); }
-  { const pg = await b.newPage(); await pg.goto(base + '/book'); ok(await pg.evaluate(() => document.querySelectorAll('#bkDay option').length === 12 && ![...document.querySelectorAll('#bkDay option')].some(o => new Date(o.value).getDay() === 0)), 'book: 12 days offered, no Sundays');
+  { const pg = await b.newPage(); await pg.goto(base + '/book'); await pg.check('[name=hbc_ok]'); ok(await pg.evaluate(() => document.querySelectorAll('#bkDay option').length === 12 && ![...document.querySelectorAll('#bkDay option')].some(o => new Date(o.value).getDay() === 0)), 'book: 12 days offered, no Sundays');
     await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=phone]', '0501234567'); await pg.click('#bBtn'); await pg.waitForSelector('#bOk:not([hidden])');
     ok(/wa\.me\/971563469000/.test(await pg.getAttribute('#bWa', 'href')), 'book: confirm-on-WhatsApp link after request'); await pg.close(); }
   { const pg = await b.newPage(); await pg.goto(base + '/check'); const names = await pg.evaluate(() => [...new Set([...document.querySelectorAll('#qForm input[type=radio]')].map(i => i.name))]);
     for (const n of names) await pg.check(`#qForm input[name=${n}][value=${n === 'bank' ? 'no' : 'yes'}]`);
     await pg.click('#qForm button[type=submit]'); await pg.waitForSelector('#qRes:not([hidden])');
     ok(names.length === 8 && /88%/.test(await pg.textContent('#qRes .ring')), 'check: 7 of 8 yes gives 88%'); await pg.close(); }
-  { const pg = await b.newPage(); await pg.goto(base + '/e-invoicing'); ok(await pg.evaluate(() => document.getElementById('clist').classList.contains('blur')), 'e-invoicing: checklist locked at first');
+  { const pg = await b.newPage(); await pg.goto(base + '/e-invoicing'); await pg.check('[name=hbc_ok]'); ok(await pg.evaluate(() => document.getElementById('clist').classList.contains('blur')), 'e-invoicing: checklist locked at first');
     await pg.fill('#gForm input[name=name]', 'Test'); await pg.fill('#gForm input[name=phone]', '0501234567'); await pg.click('#gForm button'); await pg.waitForTimeout(200);
     ok(await pg.evaluate(() => !document.getElementById('clist').classList.contains('blur')), 'e-invoicing: checklist opens after details'); await pg.close(); }
+  { const pg = await b.newPage(); await pg.goto(base + '/book'); await pg.fill('input[name=name]', 'Test'); await pg.fill('input[name=phone]', '0501234567'); await pg.click('#bBtn'); await pg.waitForTimeout(300);
+    ok(await pg.isHidden('#bOk') && await pg.isVisible('.t-consent-err'), 'forms: no request without the consent box'); await pg.close(); }
   await b.close(); srv.close();
   console.log(fails.length ? `\n${fails.length} failing` : '\nall passing'); process.exit(fails.length ? 1 : 0);
 })();
