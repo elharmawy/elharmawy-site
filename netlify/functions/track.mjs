@@ -42,4 +42,4 @@ export default async (req) => {
   }
 };
 
-export const config = { path: "/api/track" };
+export const config = { path: "/api/track", rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] } };

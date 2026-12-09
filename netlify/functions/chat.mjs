@@ -67,6 +67,9 @@ Rules:
 - Stay on topic (HBC services and doing business in the UAE). Politely decline unrelated requests.`;
 
 const headers = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+const MAX_TOTAL = 6000;          // all messages together
+// Only our own pages may use the assistant (stops others using our API key as a free AI service).
+const allowedOrigin = (o) => { try { const h = new URL(o).hostname; return h === "elharmawy.com" || h === "www.elharmawy.com" || h.endsWith(".netlify.app") || h === "localhost" || h === "127.0.0.1"; } catch { return false; } };
 
 export default async (req) => {
   if (req.method === "GET") {
@@ -74,6 +77,8 @@ export default async (req) => {
     return new Response(JSON.stringify({ ok: !!k }), { headers });
   }
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  if (!allowedOrigin(req.headers.get("origin") || "")) return new Response(JSON.stringify({ error: "forbidden" }), { status: 403, headers });
+  if (Number(req.headers.get("content-length") || 0) > 40000) return new Response(JSON.stringify({ error: "too_large" }), { status: 413, headers });
   const key = (process.env.ANTHROPIC_API_KEY || "").replace(/\s+/g, "");
   if (!key) return new Response(JSON.stringify({ error: "not_configured" }), { status: 503, headers });
   let body;
@@ -82,6 +87,7 @@ export default async (req) => {
     .filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
     .slice(-MAX_TURNS)
     .map(m => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
+  if (msgs.reduce((n, m) => n + m.content.length, 0) > MAX_TOTAL) return new Response(JSON.stringify({ error: "too_long" }), { status: 413, headers });
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") return new Response(JSON.stringify({ error: "no_message" }), { status: 400, headers });
   while (msgs.length && msgs[0].role !== "user") msgs.shift();
   try {
@@ -99,7 +105,7 @@ export default async (req) => {
     let r = await call({ "x-api-key": key });
     if (r.status === 401) r = await call({ "Authorization": "Bearer " + key });
     const j = await r.json();
-    if (!r.ok) return new Response(JSON.stringify({ error: "upstream", detail: j?.error?.type || r.status, msg: (j?.error?.message || "").slice(0, 200) }), { status: 502, headers });
+    if (!r.ok) { console.log("chat upstream", r.status, j?.error?.type); return new Response(JSON.stringify({ error: "upstream" }), { status: 502, headers }); }
     const text = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("\n").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").replace(/^\s*[-*]\s+/gm, "• ").replace(/\(?#register[^)\s]*\)?/g, "").trim();
     return new Response(JSON.stringify({ reply: text }), { headers });
   } catch (e) {
@@ -107,4 +113,4 @@ export default async (req) => {
   }
 };
 
-export const config = { path: "/api/chat" };
+export const config = { path: "/api/chat", rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ["ip", "domain"] } };
