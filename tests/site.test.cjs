@@ -104,6 +104,8 @@ const fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
   { const pg = await b.newPage(); await pg.goto(base + '/e-invoicing'); ok(await pg.evaluate(() => document.getElementById('clist').classList.contains('blur')), 'e-invoicing: checklist locked at first');
     await pg.fill('#gForm input[name=name]', 'Test'); await pg.fill('#gForm input[name=phone]', '0501234567'); await pg.click('#gForm button'); await pg.waitForTimeout(200);
     ok(await pg.evaluate(() => !document.getElementById('clist').classList.contains('blur')), 'e-invoicing: checklist opens after details'); await pg.close(); }
+  { const pg = await b.newPage(); await pg.goto(base + '/eservices'); const n = await pg.$$eval('.gov-list li', l => l.length);
+    ok(n >= 30 && await pg.isVisible('.gov-list details[open] li'), 'eservices: full government services list shows'); await pg.close(); }
   await b.close(); srv.close();
   console.log(fails.length ? `\n${fails.length} failing` : '\nall passing'); process.exit(fails.length ? 1 : 0);
 })();
