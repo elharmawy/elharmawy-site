@@ -18,6 +18,9 @@ const fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
   ok(!/555128551|55 512 8551/.test(html), 'personal number not on the site');
   ok((html.match(/971563469000/g) || []).length >= 5, 'client WhatsApp number used');
   ok(/href="pay"/.test(html), 'payments page linked');
+  { const all = fs.readdirSync(root).filter(f => /\.(html|vcf)$/.test(f)).map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
+    ok(!/elharmawy_hbc/.test(all), 'old Instagram handle removed everywhere');
+    ok(/instagram\.com\/elharmawy\.business/.test(html), 'new Instagram @elharmawy.business linked'); }
   ok(/1,780/.test(html) && /Abu Dhabi/.test(html), 'Abu Dhabi licence offer (AED 1,780) shown');
   const foot = html.slice(html.indexOf('<footer class="legal">'), html.indexOf('</footer>'));
   ok(!/Amiri Decree|المرسوم الأميري|مرسوم الأميري|Share capital|رأس المال 100|58667/.test(foot), 'footer has no capital, decree or licence number');
