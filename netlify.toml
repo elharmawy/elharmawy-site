@@ -18,6 +18,19 @@
     Content-Type = "text/vcard; charset=utf-8"
     Content-Disposition = "attachment; filename=\"El-Harmawy-HBC.vcf\""
 
+# elharmawy.ae -> main domain (keep these first)
+[[redirects]]
+  from = "https://elharmawy.ae/*"
+  to = "https://elharmawy.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.elharmawy.ae/*"
+  to = "https://elharmawy.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/qr"
   to = "/links?utm_source=qr_card&utm_medium=print"
