@@ -40,3 +40,16 @@
   from = "/iqama"
   to = "/start"
   status = 301
+
+# Repo-only files: do not serve them on the site
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/graphify-out/*"
+  to = "/404"
+  status = 404
+  force = true
