@@ -105,5 +105,10 @@ const fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
     await pg.fill('#gForm input[name=name]', 'Test'); await pg.fill('#gForm input[name=phone]', '0501234567'); await pg.click('#gForm button'); await pg.waitForTimeout(200);
     ok(await pg.evaluate(() => !document.getElementById('clist').classList.contains('blur')), 'e-invoicing: checklist opens after details'); await pg.close(); }
   await b.close(); srv.close();
+{ const all = fs.readdirSync(root).filter(f => /\.html$/.test(f)).map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
+  ok(/mailto:accounts@elharmawy\.ae/.test(all), 'accounts@ email shown on site');
+  ok(/mailto:hr@elharmawy\.ae/.test(all), 'hr@ email shown for jobs');
+  ok(!/ahmed\.saeed@/.test(all), "Ahmed's personal email not shown on site"); }
+
   console.log(fails.length ? `\n${fails.length} failing` : '\nall passing'); process.exit(fails.length ? 1 : 0);
 })();
