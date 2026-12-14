@@ -47,8 +47,7 @@ What HBC does:
 - Dubai mainland (DET) setup estimate: government fees roughly AED 13,900–16,200 for the licence (trade name 620, initial approval 120, typing 464, MOA 1,200–1,500, licence 11,500–13,500 depending on activity), establishment card 750, investor visa about 4,100 each, employee visa about 7,000–8,000 each, plus a flexi-desk office (Ejari) quoted separately because its price changes. These are estimates; exact figures come in the written quote.
 - Business consultancy: business plans, feasibility studies, pricing, growth strategy.
 - HR consultancy: structure, job descriptions, policies, contracts, recruitment support.
-- Procurement consulting and sourcing from China with shipping to the UAE.
-- Marketing & online advertising, public relations.
+- Tourism consulting for UAE residents (El Harmawy Tourism Consultancy): preparing tourist visa files (official requirements, document and date check, embassy cover letter). HBC is not a travel agency: it does not sell tickets, hotels or tour packages, and never guarantees an embassy decision; embassy and insurance fees are separate.
 - E-commerce: Amazon & Noon store set-up and management.
 - HBC itself is not a registered tax agent; tax filings and accredited reports are done through its accredited partner YBH Accounting. Never claim HBC itself is a tax agent or auditor.
 
@@ -67,6 +66,7 @@ Rules:
 - Stay on topic (HBC services and doing business in the UAE). Politely decline unrelated requests.`;
 
 const headers = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+const ALLOWED_ORIGIN = /^https:\/\/(www\.)?elharmawy\.(com|ae)$|^https:\/\/([a-z0-9-]+--)?capable-basbousa-292429\.netlify\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 export default async (req) => {
   if (req.method === "GET") {
@@ -74,6 +74,9 @@ export default async (req) => {
     return new Response(JSON.stringify({ ok: !!k }), { headers });
   }
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  // Only our own pages may use the assistant (blocks other sites from spending the API budget).
+  const origin = req.headers.get("origin") || "";
+  if (!ALLOWED_ORIGIN.test(origin)) return new Response(JSON.stringify({ error: "forbidden" }), { status: 403, headers });
   const key = (process.env.ANTHROPIC_API_KEY || "").replace(/\s+/g, "");
   if (!key) return new Response(JSON.stringify({ error: "not_configured" }), { status: 503, headers });
   let body;
@@ -99,7 +102,7 @@ export default async (req) => {
     let r = await call({ "x-api-key": key });
     if (r.status === 401) r = await call({ "Authorization": "Bearer " + key });
     const j = await r.json();
-    if (!r.ok) return new Response(JSON.stringify({ error: "upstream", detail: j?.error?.type || r.status, msg: (j?.error?.message || "").slice(0, 200) }), { status: 502, headers });
+    if (!r.ok) return new Response(JSON.stringify({ error: "upstream", detail: j?.error?.type || r.status }), { status: 502, headers });
     const text = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("\n").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").replace(/^\s*[-*]\s+/gm, "• ").replace(/\(?#register[^)\s]*\)?/g, "").trim();
     return new Response(JSON.stringify({ reply: text }), { headers });
   } catch (e) {
@@ -107,4 +110,5 @@ export default async (req) => {
   }
 };
 
-export const config = { path: "/api/chat" };
+// Netlify rate limit: at most 15 requests per minute from one visitor (IP) to this path.
+export const config = { path: "/api/chat", rateLimit: { windowLimit: 15, windowSize: 60, aggregateBy: ["ip", "domain"] } };

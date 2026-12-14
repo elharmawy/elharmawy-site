@@ -1,8 +1,7 @@
 // "Track your file": looks up one file code in the HBC tracking sheet and returns only that row.
 // The sheet holds no names or phone numbers, only: code | service | step (1-5) | step name | status | last update | note to client.
-// The sheet's CSV link comes from env var TRACK_CSV_URL (Netlify > Site configuration > Environment variables),
-// or from TRACK_CSV below when the env var is not set.
-const TRACK_CSV = "https://docs.google.com/spreadsheets/d/1dgCIIW6JwdbMUARhy-W3oLtX3Dd4LphCdl0xwmxKSsQ/gviz/tq?tqx=out:csv&sheet=Track";
+// The sheet's CSV link comes ONLY from env var TRACK_CSV_URL (Netlify > Site configuration > Environment variables).
+// Never write the sheet link in this file: the repo is public and the whole sheet could be read from it.
 let cache = { at: 0, rows: null };
 
 function parseCSV(t) {
@@ -22,7 +21,7 @@ const norm = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 
 export default async (req) => {
-  const url = (process.env.TRACK_CSV_URL || TRACK_CSV || "").trim();
+  const url = (process.env.TRACK_CSV_URL || "").trim();
   const code = norm(new URL(req.url).searchParams.get("code"));
   if (!url) return json(200, { ok: false, reason: "not_configured" });
   if (code.length < 6 || code.length > 20) return json(400, { ok: false, reason: "bad_code" });
@@ -42,4 +41,5 @@ export default async (req) => {
   }
 };
 
-export const config = { path: "/api/track" };
+// Netlify rate limit: at most 10 lookups per minute from one visitor (IP), so file codes cannot be guessed in bulk.
+export const config = { path: "/api/track", rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] } };

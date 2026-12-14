@@ -16,6 +16,12 @@ const fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
   await new Promise(r => srv.listen(0, r)); const base = 'http://127.0.0.1:' + srv.address().port;
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   ok(!/555128551|55 512 8551/.test(html), 'personal number not on the site');
+  { const toml = fs.readFileSync(path.join(root,'netlify.toml'),'utf8');
+    ok(/X-Content-Type-Options = "nosniff"/.test(toml) && /X-Frame-Options = "SAMEORIGIN"/.test(toml) && /Strict-Transport-Security/.test(toml), 'security headers set for every page');
+    const chatSrc = fs.readFileSync(path.join(root,'netlify/functions/chat.mjs'),'utf8'), trackSrc = fs.readFileSync(path.join(root,'netlify/functions/track.mjs'),'utf8');
+    ok(/rateLimit/.test(chatSrc) && /ALLOWED_ORIGIN/.test(chatSrc), 'chat: rate limit + own-site check');
+    ok(/rateLimit/.test(trackSrc) && !/docs\.google\.com\/spreadsheets/.test(trackSrc), 'track: rate limit + no sheet link in code');
+    ok(!/Procurement consulting|public relations/i.test(chatSrc), 'chat: no services removed from the licence'); }
   ok((html.match(/971563469000/g) || []).length >= 5, 'client WhatsApp number used');
   ok(/href="pay"/.test(html), 'payments page linked');
   { const all = fs.readdirSync(root).filter(f => /\.(html|vcf)$/.test(f)).map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
