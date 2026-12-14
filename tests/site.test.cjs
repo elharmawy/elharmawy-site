@@ -44,7 +44,8 @@ const fails = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m
   ok(!/https:\/\/www\.elharmawy\.com/.test(sm + robots) && /https:\/\/elharmawy\.com\/start/.test(sm), 'sitemap + robots use the main address elharmawy.com (no www redirect)');
   ok(/rel="canonical" href="https:\/\/elharmawy\.com\/"/.test(html), 'home canonical is https://elharmawy.com/');
   { const main = html.slice(html.indexOf('<main id="home"'), html.indexOf('</main>'));
-    ok((main.match(/<section class="(hero|block)/g) || []).length === 8, 'home: hero + 7 sections (8 screens), contacts inside the quote section');
+    ok((main.match(/<section class="(hero|block)/g) || []).length === 9, 'home: hero + divisions + 7 sections (9 screens), contacts inside the quote section');
+    ok(/href="translation"/.test(main) && /href="accounting-tax"/.test(main) && /href="tourism"/.test(main), 'home: HT / HBT / HTC division cards link to their pages');
     ok(!/class="eyebrow"/.test(main), 'home: no kicker labels above headings');
     for (const [pg, id] of [['visas','visas'],['solutions','dubai-etrader'],['solutions','calculator'],['how-we-work','videos'],['how-we-work','process'],['how-we-work','service-guides']])
       ok(new RegExp('id="' + id + '"').test(fs.readFileSync(path.join(root, pg + '.html'), 'utf8')), pg + ': keeps the moved section #' + id);
