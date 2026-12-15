@@ -38,6 +38,7 @@
   <label><span data-l="en">Your name</span><span data-l="ar">الاسم</span><input name="name" autocomplete="name" required></label>
   <label><span data-l="en">Mobile / WhatsApp</span><span data-l="ar">الموبايل / واتساب</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05x xxx xxxx" required></label>
 </div>
+  <label><span data-l="en">Email, for reminder emails at 9 AM</span><span data-l="ar">الإيميل، عشان التذكير يوصلك الساعة ٩ الصبح</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
   <label><span data-l="en">Company name (optional)</span><span data-l="ar">اسم الشركة (اختياري)</span><input name="company" autocomplete="organization"></label>
   <div class="two">
     <label><span data-l="en">Trade licence expiry</span><span data-l="ar">انتهاء الرخصة التجارية</span><input type="date" name="lic" required></label>
@@ -49,7 +50,7 @@
   </div>
   <p class="err" id="rErr" hidden></p>
   <div class="tbtns"><button class="btn btn-gold" type="submit" id="rBtn"><span data-l="en">Set my reminders</span><span data-l="ar">فعّل التذكيرات</span></button></div>
-  <small class="hint"><span data-l="en">We only use your details to remind you about these dates.</span><span data-l="ar">بياناتك بنستخدمها بس عشان نفكّرك بالمواعيد دي.</span></small>
+  <small class="hint"><span data-l="en">We only use your details to remind you about these dates: an email at 9 AM (UAE time) 30, 14, 7 and 1 days before, and on the day.</span><span data-l="ar">بياناتك بنستخدمها بس عشان نفكّرك بالمواعيد دي: إيميل الساعة ٩ الصبح (بتوقيت الإمارات) قبل الميعاد بـ٣٠ و١٤ و٧ ويوم واحد، ويوم الميعاد نفسه.</span></small>
 </form>
 <div id="rOk" class="ok-box" hidden><h2><span data-l="en">Done. Reminders are set.</span><span data-l="ar">تمام، التذكيرات اتفعّلت.</span></h2><p><span data-l="en">Your calendar file downloaded. Open it to add the reminders to your phone. Our team will message you on WhatsApp a month before each date.</span><span data-l="ar">نزل لك ملف تقويم، افتحه عشان التذكيرات تتضاف على موبايلك. وفريقنا هيبعتلك على الواتساب قبل كل ميعاد بشهر.</span></p>
 <div class="tbtns"><button class="btn btn-ghost2" type="button" id="rIcs"><span data-l="en">Download the calendar file again</span><span data-l="ar">نزّل ملف التقويم تاني</span></button><a class="btn btn-wa" href="https://wa.me/971563469000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%AF%D9%91%D8%AF%20%D8%B1%D8%AE%D8%B5%D8%A9%20%D8%B4%D8%B1%D9%83%D8%AA%D9%8A." target="_blank" rel="noopener"><span data-l="en">Renew with us now</span><span data-l="ar">جدّد معانا دلوقتي</span></a></div></div>
@@ -73,10 +74,11 @@ function d(v){if(!v)return null;var p=v.split('-');return new Date(+p[0],+p[1]-1
 function ev(dt,en,ar){if(!dt)return;var t=HBC.t(en,ar);evs.push({start:dt,allDay:true,title:t,desc:HBC.t('Renew with El Harmawy: WhatsApp +971 56 346 9000 · elharmawy.com','جدّد مع الهرماوي: واتساب 056 346 9000 · elharmawy.com'),alarms:['-P30D','-P7D','-P1D']});}
 f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;var fd=new FormData(f);
  if(fd.get('company_website'))return;
+ var em=String(fd.get('email')||'').trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent=HBC.t('Please check the email address.','راجع الإيميل.');err.hidden=false;return;}
  if(!fd.get('name')||!HBC.validPhone(fd.get('phone'))||!fd.get('lic')){err.textContent=HBC.t('Please add your name, mobile number and licence expiry date.','اكتب الاسم ورقم الموبايل وميعاد انتهاء الرخصة.');err.hidden=false;return;}
  evs=[];ev(d(fd.get('lic')),'Trade licence expires','انتهاء الرخصة التجارية');ev(d(fd.get('est')),'Establishment card expires','انتهاء بطاقة المنشأة');ev(d(fd.get('ten')),'Tenancy contract expires','انتهاء عقد الإيجار');
  btn.disabled=true;
- HBC.lead({name:fd.get('name'),phone:fd.get('phone'),company:fd.get('company'),service:'Licence renewal reminder',source:'renew_tool',
+ HBC.lead({name:fd.get('name'),phone:fd.get('phone'),email:fd.get('email'),company:fd.get('company'),service:'Licence renewal reminder',source:'renew_tool',
   message:'Licence expiry: '+fd.get('lic')+' ('+fd.get('em')+')'+(fd.get('est')?' · Establishment card: '+fd.get('est'):'')+(fd.get('ten')?' · Tenancy: '+fd.get('ten'):'')})
  .then(function(){HBC.track('generate_lead',{service:'Licence renewal reminder'});HBC.ics(evs,'elharmawy-renewals.ics');f.hidden=true;document.getElementById('rOk').hidden=false;})
  .catch(function(){btn.disabled=false;err.textContent=HBC.t('Could not send. Please try again or message us on WhatsApp.','ماوصلش. جرّب تاني أو ابعتلنا على الواتساب.');err.hidden=false;});});
