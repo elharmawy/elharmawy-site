@@ -22,6 +22,10 @@ a{display:inline-block;margin-top:16px;background:#011F43;color:#F2D9A9;text-dec
   <p>هنأكد استلام المبلغ ونبعتلك رسالة على الواتساب أو الإيميل.</p>
   <p dir="ltr">Thank you. We will confirm your payment by WhatsApp or email.</p>
   <a href="/">الرجوع للموقع</a>
+  <pre id="dbg" hidden style="direction:ltr;text-align:left;font:12px monospace;background:#fff;border:1px solid #DCE2EA;border-radius:10px;padding:10px;margin-top:20px;white-space:pre-wrap"></pre>
 </main>
+<script>
+if (/deploy-preview|localhost/.test(location.hostname)) { const d = document.getElementById("dbg"); const lines = []; for (const [k, v] of new URLSearchParams(location.search)) if (!/secret/i.test(k)) lines.push(k + " = " + v); d.textContent = "Test info:\n" + (lines.join("\n") || "(no parameters)"); d.hidden = false; }
+</script>
 </body>
 </html>
