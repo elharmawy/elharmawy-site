@@ -18,7 +18,7 @@ export function loadItems() {
 }
 
 export function newReference(item) {
-  return `HBC-${item}-${Date.now().toString(36)}-${crypto.randomBytes(4).toString("hex")}`.toUpperCase();
+  return `HBC-${item.replace(/^hbc-/, "")}-${Date.now().toString(36)}-${crypto.randomBytes(4).toString("hex")}`.toUpperCase();
 }
 
 // Webhook check: X-Smooth-Signature = hex HMAC-SHA256 of "<timestamp>.<raw body>", timestamp within 5 minutes.
