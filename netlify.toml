@@ -53,3 +53,10 @@
   to = "/404"
   status = 404
   force = true
+
+# Smooth checkout (webhook URL to give Smooth: https://elharmawy.com/hooks/smooth)
+[[redirects]]
+  from = "/hooks/smooth"
+  to = "/.netlify/functions/smooth-webhook"
+  status = 200
+  force = true
