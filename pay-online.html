@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدفع أونلاين | الهرماوي لاستشارات الأعمال</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap">
+<style>
+:root{--ink:#011F43;--gold:#D3A45F;--gold-d:#8A6420;--bg:#F5F7FA;--line:#DCE2EA;--muted:#4A5568}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Tajawal,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 18px 48px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;gap:12px}
+header img{width:52px;height:auto}
+h1{margin:0;font:900 22px Tajawal,sans-serif}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800}
+.sum b{font-size:22px;color:var(--gold-d);direction:ltr}
+#msg{margin:0;color:var(--muted);font-weight:700}
+#msg.err{color:#B42318}
+#smooth-checkout{min-height:120px}
+.law{font-size:13px;color:var(--muted);text-align:center;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <header><img src="logo.png" alt="الهرماوي لاستشارات الأعمال"><h1>الدفع أونلاين · Pay online</h1></header>
+  <div class="card sum" id="sum" hidden><span id="label"></span><b id="amount"></b></div>
+  <p id="msg">جاري تجهيز صفحة الدفع…</p>
+  <div class="card"><div id="smooth-checkout"></div></div>
+  <p class="law">الموافقات تخضع لقوانين دولة الإمارات · Approvals are subject to UAE laws</p>
+</main>
+<script src="https://stag.api.smoothpay.ai/smooth/0.8.1/smooth.js" integrity="sha384-YNIP4d3KHQhF7EQ9daEOPeWZj2e19Msdo6pdLUnWMQcybB94aLG7tAPA/x3tcLvl" crossorigin="anonymous"></script>
+<script>
+(async () => {
+  const msg = document.getElementById('msg');
+  const fail = (t) => { msg.textContent = t; msg.className = 'err'; };
+  const item = new URLSearchParams(location.search).get('item') || '';
+  if (!/^[a-z0-9-]{2,40}$/.test(item)) return fail('اللينك ده ناقص. اطلب لينك الدفع من الواتساب +971 56 346 9000');
+  try {
+    const r = await fetch('/.netlify/functions/smooth-session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ item }) });
+    const d = await r.json();
+    if (!d.ok) return fail('الدفع أونلاين مش متاح دلوقتي. كلّمنا على الواتساب +971 56 346 9000');
+    document.getElementById('label').textContent = d.label;
+    document.getElementById('amount').textContent = 'AED ' + d.amount;
+    document.getElementById('sum').hidden = false;
+    msg.textContent = 'رقم الطلب: ' + d.reference;
+    if (typeof Smooth !== 'function') return fail('صفحة الدفع ما اتحملتش. جرّب تاني بعد شوية.');
+    Smooth(d.publicKey).mount({ sessionId: d.sessionId, clientSecret: d.clientSecret, container: '#smooth-checkout', returnUrl: location.origin + '/pay-return', header: false });
+  } catch (e) { fail('حصلت مشكلة في الاتصال. جرّب تاني بعد شوية.'); }
+})();
+</script>
+</body>
+</html>
