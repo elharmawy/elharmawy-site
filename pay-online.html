@@ -42,7 +42,7 @@ h1{margin:0;font:900 22px Tajawal,sans-serif}
   try {
     const r = await fetch('/.netlify/functions/smooth-session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ item }) });
     const d = await r.json();
-    if (!d.ok) return fail('الدفع أونلاين مش متاح دلوقتي. كلّمنا على الواتساب +971 56 346 9000');
+    if (!d.ok) return fail('الدفع أونلاين مش متاح دلوقتي. كلّمنا على الواتساب +971 56 346 9000 (' + (d.reason || r.status) + ')');
     document.getElementById('label').textContent = d.label;
     document.getElementById('amount').textContent = 'AED ' + d.amount;
     document.getElementById('sum').hidden = false;
