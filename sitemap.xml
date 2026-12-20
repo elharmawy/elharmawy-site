@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://elharmawy.com/</loc><lastmod>2026-11-20</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://elharmawy.com/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://elharmawy.com/guides/</loc><lastmod>2026-11-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://elharmawy.com/guides/uae-company-setup-cost</loc><lastmod>2026-10-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://elharmawy.com/guides/why-ajman-free-zone</loc><lastmod>2026-10-26</lastmod><priority>0.8</priority></url>
@@ -9,9 +9,6 @@
   <url><loc>https://elharmawy.com/guides/open-corporate-bank-account-uae</loc><lastmod>2026-10-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://elharmawy.com/guides/meydan-vs-ifza</loc><lastmod>2026-10-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://elharmawy.com/links</loc><priority>0.6</priority></url>
-  <url><loc>https://elharmawy.com/terms.html</loc><priority>0.3</priority></url>
-  <url><loc>https://elharmawy.com/refund.html</loc><priority>0.3</priority></url>
-  <url><loc>https://elharmawy.com/privacy.html</loc><priority>0.3</priority></url>
   <url><loc>https://elharmawy.com/guides/golden-visa-dubai-property-investor</loc><lastmod>2026-11-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://elharmawy.com/guides/buying-ready-company-dubai-checklist</loc><lastmod>2026-11-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://elharmawy.com/guides/limousine-business-dubai-rta-permit</loc><lastmod>2026-11-05</lastmod><priority>0.8</priority></url>
@@ -53,7 +50,7 @@
   <url><loc>https://elharmawy.com/refund</loc><lastmod>2026-11-23</lastmod><priority>0.3</priority></url>
   <url><loc>https://elharmawy.com/privacy</loc><lastmod>2026-11-23</lastmod><priority>0.3</priority></url>
   <url><loc>https://elharmawy.com/terms</loc><lastmod>2026-11-23</lastmod><priority>0.3</priority></url>
-  <url><loc>https://elharmawy.com/translation</loc></url>
-  <url><loc>https://elharmawy.com/accounting-tax</loc></url>
-  <url><loc>https://elharmawy.com/tourism</loc></url>
+  <url><loc>https://elharmawy.com/translation</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://elharmawy.com/accounting-tax</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://elharmawy.com/tourism</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
