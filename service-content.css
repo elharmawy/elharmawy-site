@@ -1,0 +1,15 @@
+.service-content-nav { display:flex; gap:clamp(.5rem,2vw,1.25rem); align-items:center; font-weight:700; flex-shrink:0; }
+.service-content-nav a { color:var(--navy,#011F43); white-space:nowrap; }
+.service-lang { border:1px solid var(--gold,#D3A45F); border-radius:8px; padding:.4rem .6rem; }
+.service-content-lead { font-size:1.2rem; font-weight:700; margin-block:1rem 1.6rem; }
+.service-content-copy { max-width:70ch; line-height:1.85; }
+.service-content-copy a, .service-content-related a { text-decoration:underline; text-underline-offset:.18em; }
+.service-content .g-cta .btn { white-space:normal; text-align:center; }
+.service-content-related ul { display:flex; flex-wrap:wrap; padding-inline-start:1.25rem; gap:.45rem 2rem; }
+.service-content-home { display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem 1rem; margin-block:0 1.5rem; }
+.service-content-home a { color:#FFF; text-decoration:underline; text-underline-offset:.18em; }
+@media (max-width:400px) { .service-content-nav { font-size:.875rem; } }
+.service-content-top .wrap { gap:clamp(.65rem, 2vw, 1.5rem); }
+.service-content-top .brand { min-width:0; }
+.service-content-top .brand img { width:186px; max-width:100%; height:auto; }
+.service-content-top .service-content-nav { margin-inline-start:auto; }
