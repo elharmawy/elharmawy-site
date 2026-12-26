@@ -5,6 +5,7 @@ import test from 'node:test';
 
 const host = 'https://elharmawy.com';
 const slugs = ['company-setup-ajman', 'ajman-company-setup-cost', 'accounting-tax', 'hr-consultancy'];
+const pricedPages = ['company-setup-ajman', 'accounting-tax'];
 const route = (lang, slug) => `/${lang === 'en' ? 'en/' : ''}${slug}`;
 const source = (path) => readFile(new URL(`..${path}`, import.meta.url), 'utf8');
 
@@ -35,7 +36,10 @@ test('service pages render localized, crawlable HTML at all eight URLs', async t
       }
       assert.ok(html.includes(`href="${route(alternate, slug)}" lang="${alternate}" hreflang="${alternate}"`));
       assert.ok(html.includes('https://wa.me/971563469000?text='));
-      assert.doesNotMatch(html, /971555128551|\bAED\b|\d\s*درهم|noindex|href="https:\/\/files\.instinct\.com/);
+      assert.doesNotMatch(html, /971555128551|noindex|href="https:\/\/files\.instinct\.com/);
+      // The two existing Arabic pages keep their published fees; every other page stays price-free.
+      if (!(lang === 'ar' && pricedPages.includes(slug))) assert.doesNotMatch(html, /\bAED\b|\d\s*درهم/);
+      else assert.match(html, /\bAED\b|\d\s*درهم/);
       assert.match(html, /HBC · ELHARMAWY\.COM/);
       assert.match(html, lang === 'ar' ? /الموافقات تخضع لقوانين دولة الإمارات/ : /Approvals are subject to UAE law/);
       assert.equal(sitemap.split(`<loc>${host}${path}</loc>`).length, 2);
