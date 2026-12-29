@@ -25,9 +25,9 @@
 .hd-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   height: 34px;
-  padding: 0 10px 0 14px;
+  padding: 0 8px 0 16px;
   background: #16171a;
   border-bottom: 0.5px solid rgba(255, 255, 255, 0.07);
   font: 500 11.5px/1 var(--hd-font, system-ui, sans-serif);
@@ -36,7 +36,7 @@
 }
 .hd-lights {
   display: flex;
-  gap: 7px;
+  gap: 8px;
   margin-right: 8px;
 }
 .hd-lights i {
@@ -64,11 +64,11 @@
 .hd-tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
   max-width: 190px;
   height: 24px;
-  padding: 0 10px;
+  padding: 0 8px;
   border-radius: 7px;
 }
 .hd-tab > span {
@@ -153,7 +153,7 @@
   display: flex;
   gap: 2px;
   margin: 0;
-  padding: 5px 6px;
+  padding: 4px 8px;
   list-style: none;
   background: #16171a;
   border-top: 0.5px solid rgba(255, 255, 255, 0.07);
@@ -169,7 +169,7 @@
   gap: 8px;
   width: 100%;
   min-width: 0;
-  padding: 8px 10px 10px;
+  padding: 8px 8px 8px;
   border: 0;
   border-radius: 7px;
   background: none;
@@ -229,11 +229,11 @@
 @media (max-width: 560px) {
   .hd-bar {
     height: 28px;
-    padding-left: 10px;
+    padding-left: 8px;
     font-size: 10.5px;
   }
   .hd-lights {
-    gap: 5px;
+    gap: 4px;
     margin-right: 4px;
   }
   .hd-lights i {
@@ -244,8 +244,8 @@
     display: none;
   }
   .hd-steps button {
-    gap: 5px;
-    padding: 7px 6px 9px;
+    gap: 4px;
+    padding: 8px 8px 8px;
     font-size: 11px;
   }
   .hd-n {

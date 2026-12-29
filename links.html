@@ -21,20 +21,20 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--navy) radial-gradient(120% 900px at 50% 0%,#0A3A73 0%,var(--navy) 70%) no-repeat;color:var(--on);font:500 15px/1.45 "Red Hat Text","Tajawal","Segoe UI",Arial,sans-serif}
-.wrap{max-width:520px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center;gap:18px}
+.wrap{max-width:520px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center;gap:16px}
 .badge{width:112px;height:112px;border-radius:50%;background:var(--navy);border:2px solid var(--gold);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .badge img{width:78px}
 h1{margin:0;font:800 22px/1.2 "Red Hat Display",Arial,sans-serif;text-align:center;color:#fff}
 .ar{font-family:"Tajawal",Arial,sans-serif}
-.sub{margin:-10px 0 0;text-align:center;color:var(--muted)}
-.slogan{margin:-6px 0 0;font:700 13px "Red Hat Display",Arial,sans-serif;letter-spacing: .01em;color:var(--gold)}
-.icons{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.sub{margin:-8px 0 0;text-align:center;color:var(--muted)}
+.slogan{margin:-8px 0 0;font:700 13px "Red Hat Display",Arial,sans-serif;letter-spacing: .01em;color:var(--gold)}
+.icons{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .icons a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(211,164,95,.5);color:#fff}
 .icons a:hover,.icons a:focus-visible{background:var(--gold);color:var(--navy)}
 .icons svg{width:21px;height:21px}
-.k{align-self:stretch;margin:6px 4px -6px;font: 700 13.5px "Red Hat Display",Arial,sans-serif;letter-spacing: .01em;color:var(--gold);display:flex;justify-content:space-between}
-.list{align-self:stretch;display:grid;gap:11px}
-.list a{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(238,242,248,.55);color:#fff;text-decoration:none;font-weight:600;transition:background .2s,border-color .2s}
+.k{align-self:stretch;margin:8px 4px -8px;font: 700 13.5px "Red Hat Display",Arial,sans-serif;letter-spacing: .01em;color:var(--gold);display:flex;justify-content:space-between}
+.list{align-self:stretch;display:grid;gap:12px}
+.list a{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(238,242,248,.55);color:#fff;text-decoration:none;font-weight:600;transition:background .2s,border-color .2s}
 .list a:hover,.list a:focus-visible{background:rgba(211,164,95,.14);border-color:var(--gold)}
 .list a.primary{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .list .t{flex:1;text-align:center;display:flex;flex-direction:column;line-height:1.25}
@@ -44,13 +44,13 @@ h1{margin:0;font:800 22px/1.2 "Red Hat Display",Arial,sans-serif;text-align:cent
 .list .sp{width:24px;flex:none}
 .note{font-size:12px;color:var(--muted);text-align:center;max-width:34em}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.mus{position:fixed;bottom:16px;inset-inline-end:16px;z-index:9;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 14px;background:#D3A45F;color:#011F43;font:600 13px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+.mus{position:fixed;bottom:16px;inset-inline-end:16px;z-index:9;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 16px;background:#D3A45F;color:#011F43;font:600 13px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
 .mus svg{width:18px;height:18px}.mus .bars{display:none;gap:2px;align-items:flex-end;height:14px}.mus.on .bars{display:flex}.mus.on .ic{display:none}
 .mus .bars i{width:3px;background:#011F43;animation:eq 1s infinite ease-in-out}.mus .bars i:nth-child(2){animation-delay:.2s}.mus .bars i:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}@media (prefers-reduced-motion:reduce){.mus .bars i{animation:none;height:10px}}
 body{padding-bottom:84px}
-.save{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:18px;background:var(--gold);color:var(--navy);font:800 16px "Red Hat Display","Tajawal",Arial,sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.3)}.save svg{width:22px;height:22px}.save small{display:block;font:700 13px "Tajawal",Arial,sans-serif}
-.cards{align-self:stretch;display:grid;gap:10px}.cards a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(211,164,95,.35);color:#fff;text-decoration:none}.cards a:hover{border-color:var(--gold)}.cards .ci{width:44px;height:44px;border-radius:12px;background:rgba(211,164,95,.16);display:grid;place-items:center;flex:none;color:var(--gold)}.cards .ci svg{width:21px;height:21px}.cards b{display:block;font-weight:700}.cards span.v{display:block;color:var(--muted);font-size:13.5px;direction:ltr;text-align:left}
+.save{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;border-radius:18px;background:var(--gold);color:var(--navy);font:800 16px "Red Hat Display","Tajawal",Arial,sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.3)}.save svg{width:22px;height:22px}.save small{display:block;font:700 13px "Tajawal",Arial,sans-serif}
+.cards{align-self:stretch;display:grid;gap:8px}.cards a{display:flex;align-items:center;gap:16px;padding:16px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(211,164,95,.35);color:#fff;text-decoration:none}.cards a:hover{border-color:var(--gold)}.cards .ci{width:44px;height:44px;border-radius:12px;background:rgba(211,164,95,.16);display:grid;place-items:center;flex:none;color:var(--gold)}.cards .ci svg{width:21px;height:21px}.cards b{display:block;font-weight:700}.cards span.v{display:block;color:var(--muted);font-size:13.5px;direction:ltr;text-align:left}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "El Harmawy Business Consultancy | Services & Contact", "url": "https://elharmawy.com/links", "publisher": {"@type": "Organization", "name": "El Harmawy Business Consultancy F.Z.E", "url": "https://elharmawy.com/", "logo": "https://elharmawy.com/logo.png"}, "description": "All El Harmawy services and contact links in one place: company setup, corporate bank account, accounting and government services. Ajman Free Zone, UAE."}</script>
 </head>

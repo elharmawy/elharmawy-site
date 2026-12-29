@@ -36,17 +36,17 @@
       linear-gradient(180deg,var(--bg) 0%, #08160f 100%);
     min-height:100vh; line-height:1.8;
   }
-  .wrap{max-width:720px;margin:0 auto;padding:0 18px 60px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
 
   /* الهيدر */
-  header{padding:42px 0 26px;text-align:center;position:relative}
-  .ornament{width:120px;height:auto;margin:0 auto 10px;display:block;opacity:.95}
+  header{padding:40px 0 24px;text-align:center;position:relative}
+  .ornament{width:120px;height:auto;margin:0 auto 8px;display:block;opacity:.95}
   .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.5px;font-size:15px}
   h1{font-family:"Amiri",serif;font-weight:700;font-size:clamp(34px,8vw,52px);
-     color:var(--gold2);margin:6px 0 4px;line-height:1.35}
+     color:var(--gold2);margin:8px 0 4px;line-height:1.35}
   .rahma{font-family:"Amiri",serif;font-size:20px;color:var(--ink);opacity:.92}
   .verse-hero{
-    margin:22px auto 0;max-width:560px;padding:16px 18px;border-radius:16px;
+    margin:24px auto 0;max-width:560px;padding:16px 16px;border-radius:16px;
     background:rgba(216,180,106,.07);border:1px solid rgba(216,180,106,.25);
     font-family:"Amiri Quran",serif;font-size:22px;line-height:2.1;color:var(--gold2)
   }
@@ -54,11 +54,11 @@
 
   /* التبويبات */
   nav{position:sticky;top:0;z-index:5;background:rgba(10,26,21,.92);backdrop-filter:blur(8px);
-      border-bottom:1px solid var(--line);margin:0 -18px 22px;padding:10px 12px}
+      border-bottom:1px solid var(--line);margin:0 -16px 24px;padding:8px 12px}
   .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
-       font:700 15px "Tajawal";padding:9px 16px;border-radius:999px;cursor:pointer}
+       font:700 15px "Tajawal";padding:8px 16px;border-radius:999px;cursor:pointer}
   .tab[aria-selected="true"]{background:var(--gold);color:#1b1608;border-color:var(--gold)}
 
   section{display:none}
@@ -72,11 +72,11 @@
   /* الحديث */
   .hadith{font-family:"Amiri",serif;font-size:21px;line-height:2;text-align:center}
   .hadith b{color:var(--gold2)}
-  .src{display:block;text-align:center;color:var(--mute);font-size:13px;margin-top:6px}
+  .src{display:block;text-align:center;color:var(--mute);font-size:13px;margin-top:8px}
 
   /* قائمة السور */
-  .surah-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  .s-btn{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;
+  .surah-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .s-btn{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;
          color:var(--ink);cursor:pointer;text-align:center;font-family:"Tajawal"}
   .s-btn .nm{font-family:"Amiri",serif;font-size:24px;color:var(--gold2);display:block}
   .s-btn .ct{font-size:13px;color:var(--mute)}
@@ -85,26 +85,26 @@
 
   .reader{display:none}
   .reader.on{display:block}
-  .reader-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .reader-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
   .back{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;
-        padding:6px 12px;font:600 14px "Tajawal";cursor:pointer}
-  .sz{display:flex;gap:6px}
+        padding:8px 12px;font:600 14px "Tajawal";cursor:pointer}
+  .sz{display:flex;gap:8px}
   .sz button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
              background:var(--bg2);color:var(--ink);font:700 16px "Tajawal";cursor:pointer}
   .surah-title{text-align:center;font-family:"Amiri",serif;color:var(--gold2);font-size:30px;
-       border:1px solid rgba(216,180,106,.35);border-radius:14px;padding:6px;margin:6px 0 10px;
+       border:1px solid rgba(216,180,106,.35);border-radius:14px;padding:8px;margin:8px 0 8px;
        background:linear-gradient(90deg,transparent,rgba(216,180,106,.08),transparent)}
   .basmala{text-align:center;font-family:"Amiri Quran",serif;font-size:26px;color:var(--gold2);margin:4px 0 12px}
   .mushaf{font-family:"Amiri Quran",serif;font-size:var(--qs,25px);line-height:2.35;text-align:center;color:var(--ink)}
   .aya-n{color:var(--gold);font-size:.8em;white-space:nowrap;margin:0 3px}
-  .done-btn{display:block;width:100%;margin-top:18px;background:var(--green);color:#fff;border:0;
-            border-radius:14px;padding:14px;font:800 17px "Tajawal";cursor:pointer}
+  .done-btn{display:block;width:100%;margin-top:16px;background:var(--green);color:#fff;border:0;
+            border-radius:14px;padding:16px;font:800 17px "Tajawal";cursor:pointer}
   .done-btn.is-done{background:transparent;border:1px solid var(--green);color:#7fd6ad}
 
   /* المسبحة */
   .dhikr-pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
   .chip{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;
-        padding:8px 14px;font:600 15px "Amiri",serif;cursor:pointer}
+        padding:8px 16px;font:600 15px "Amiri",serif;cursor:pointer}
   .chip.on{background:rgba(216,180,106,.15);border-color:var(--gold);color:var(--gold2)}
   .dhikr-now{font-family:"Amiri",serif;font-size:clamp(24px,6vw,32px);text-align:center;color:var(--gold2);min-height:58px}
   .bead{
@@ -115,11 +115,11 @@
     transition:transform .08s
   }
   .bead:active{transform:scale(.96)}
-  .bead small{display:block;font-size:14px;font-weight:500;color:var(--gold2);margin-top:-6px}
+  .bead small{display:block;font-size:14px;font-weight:500;color:var(--gold2);margin-top:-8px}
   .ring{display:flex;flex-direction:row;height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;max-width:300px;margin:0 auto}
   .ring i{display:block;margin-right:0;margin-left:auto;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .2s}
-  .row-btns{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-  .ghost{background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:8px 14px;font:600 14px "Tajawal";cursor:pointer}
+  .row-btns{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .ghost{background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:8px 16px;font:600 14px "Tajawal";cursor:pointer}
   .ghost.on{color:var(--gold2);border-color:var(--gold)}
   .total{text-align:center;color:var(--mute);margin-top:12px;font-size:15px}
   .total b{color:var(--gold2)}
@@ -129,21 +129,21 @@
   .dua:last-child{border-bottom:0}
   .dua .src{text-align:right}
   .amen{display:inline-block;margin-top:8px;border:1px solid var(--line);background:var(--bg2);color:var(--gold2);
-        border-radius:999px;padding:4px 14px;font:700 14px "Tajawal";cursor:pointer}
+        border-radius:999px;padding:4px 16px;font:700 14px "Tajawal";cursor:pointer}
   .amen.on{background:var(--gold);color:#1b1608;border-color:var(--gold)}
 
   /* المشاركة */
-  .share-grid{display:grid;gap:10px}
-  .share-btn{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;padding:14px;
+  .share-grid{display:grid;gap:8px}
+  .share-btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:16px;
              font:800 17px "Tajawal";text-decoration:none;border:0;cursor:pointer;color:#fff}
   .wa{background:#1fa855}.fb{background:#1877f2}.tg{background:#2aa3df}
   .cp{background:var(--bg2);border:1px solid var(--gold);color:var(--gold2)}
-  .msg-box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;white-space:pre-line;margin-bottom:12px}
+  .msg-box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:16px;white-space:pre-line;margin-bottom:12px}
 
-  footer{text-align:center;color:var(--mute);font-size:14px;margin-top:30px;line-height:2}
+  footer{text-align:center;color:var(--mute);font-size:14px;margin-top:32px;line-height:2}
   .wm{font-family:"Amiri",serif;color:var(--gold);font-size:18px;opacity:.85}
   .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
-         background:var(--gold);color:#1b1608;font:700 15px "Tajawal";padding:10px 18px;border-radius:12px;transition:.25s;z-index:20}
+         background:var(--gold);color:#1b1608;font:700 15px "Tajawal";padding:8px 16px;border-radius:12px;transition:.25s;z-index:20}
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "صدقة جارية — المرحوم سعيد الهرماوي", "url": "https://elharmawy.com/saeed", "publisher": {"@type": "Organization", "name": "El Harmawy Business Consultancy F.Z.E", "url": "https://elharmawy.com/", "logo": "https://elharmawy.com/logo.png"}, "description": "صدقة جارية على روح المرحوم سعيد الهرماوي — اقرأ له الفاتحة ويس والملك، وسبّح وادعُ له."}</script>
@@ -185,7 +185,7 @@
     <div class="card">
       <h2>اجعل له نصيبًا من وقتك</h2>
       <p class="lead">اقرأ سورة، أو سبّح، أو ادعُ له بدعوة — دقيقة منك تبقى له نورًا وأجرًا بإذن الله. كل ما تقرؤه وتذكره هنا مُهدى إلى روحه.</p>
-      <div class="share-grid" style="margin-top:14px">
+      <div class="share-grid" style="margin-top:16px">
         <button class="share-btn cp" data-go="quran">📖 اقرأ له سورة الفاتحة أو يس أو الملك</button>
         <button class="share-btn cp" data-go="tasbih">📿 سبّح واستغفر له</button>
         <button class="share-btn cp" data-go="dua">🤲 ادعُ له</button>
@@ -197,7 +197,7 @@
   <section id="quran">
     <div class="card" id="surahPicker">
       <h2>اقرأ وأهدِ الثواب</h2>
-      <p class="lead" style="margin-bottom:14px">اختر سورة واقرأها بنيّة إهداء ثوابها للمرحوم.</p>
+      <p class="lead" style="margin-bottom:16px">اختر سورة واقرأها بنيّة إهداء ثوابها للمرحوم.</p>
       <div class="surah-list" id="surahList"></div>
     </div>
     <div class="card reader" id="reader">
